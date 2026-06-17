@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evelyn Wietlisbach – Freischaffende Projektleiterin für Prozesse, Digitalisierung & Automation</title>
+<meta name="description" content="Wenn Anfragen, Rückfragen und Übergaben im Alltag hängen bleiben, ist selten das Team das Problem. Ich analysiere, strukturiere und digitalisiere gewachsene Prozesse – pragmatisch und umgesetzt.">
+<style>
+  :root{
+    --indigo:#541388;--indigo-deep:#3a0d61;--gold:#FFD400;--pink:#FE0B7D;
+    --black:#0a0a0a;--white:#fff;--ink:#16121c;--muted:#5b5566;
+    --line:#e7e2ee;--bg-soft:#f7f5fb;--radius:18px;
+    --shadow:0 18px 50px -22px rgba(40,10,70,.45);--shadow-sm:0 8px 24px -14px rgba(40,10,70,.4);
+    --maxw:1160px;--ease:cubic-bezier(.22,.61,.36,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--white);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3,h4{line-height:1.1;letter-spacing:-.025em;font-weight:800}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  section{padding:84px 0}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--pink);margin-bottom:16px}
+  .eyebrow::before{content:"";width:24px;height:2px;background:var(--gold);border-radius:2px}
+  .sec-head{max-width:700px;margin-bottom:46px}
+  .sec-head h2{font-size:clamp(28px,4.2vw,44px);margin-bottom:12px}
+  .sec-head p{font-size:17px;color:var(--muted)}
+
+  .btn{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:15px;border-radius:999px;padding:15px 26px;cursor:pointer;border:2px solid transparent;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .2s,color .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-pink{background:var(--pink);color:#fff;box-shadow:0 12px 30px -12px rgba(254,11,125,.65)}
+  .btn-gold{background:var(--gold);color:var(--black)}
+  .btn-ghost{background:transparent;border-color:rgba(255,255,255,.4);color:#fff}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+  .btn-dark{background:var(--indigo);color:#fff}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:800}
+  .brand .mark{width:38px;height:38px;border-radius:11px;flex:none;background:linear-gradient(135deg,var(--indigo),var(--pink));display:grid;place-items:center;color:#fff;font-size:15px;font-weight:800}
+  .brand small{display:block;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.03em}
+  .nav-links{display:flex;gap:26px;align-items:center}
+  .nav-links a{font-size:14.5px;font-weight:600;opacity:.82}
+  .nav-links a:hover{opacity:1;color:var(--indigo)}
+  .nav .btn{padding:11px 19px;font-size:14px}
+  .burger{display:none;background:none;border:0;cursor:pointer;flex-direction:column;gap:5px}
+  .burger span{width:24px;height:2.5px;background:var(--ink);border-radius:2px}
+
+  /* Hero — problem first */
+  .hero{position:relative;color:#fff;padding:104px 0 0;overflow:hidden;background:radial-gradient(120% 120% at 85% 8%,#6b1aa6 0%,var(--indigo) 38%,var(--indigo-deep) 78%,#220640 100%)}
+  .hero::after{content:"";position:absolute;right:-120px;top:-80px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(255,212,0,.20),transparent 62%);pointer-events:none}
+  .hero::before{content:"";position:absolute;left:-140px;bottom:-120px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(254,11,125,.28),transparent 62%);pointer-events:none}
+  .hero .wrap{position:relative;z-index:2;padding-bottom:92px}
+  .hero-tag{display:inline-flex;align-items:center;gap:9px;font-size:13.5px;font-weight:600;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);margin-bottom:24px}
+  .hero-tag b{color:var(--gold);font-weight:700}
+  .hero h1{font-size:clamp(34px,6vw,62px);max-width:15ch;margin-bottom:20px}
+  .hero h1 .hl{position:relative;white-space:nowrap}
+  .hero h1 .hl::after{content:"";position:absolute;left:-2px;right:-2px;bottom:5px;height:14px;background:var(--pink);opacity:.55;z-index:-1;border-radius:3px}
+  .hero p.sub{font-size:clamp(16.5px,2.1vw,20px);color:rgba(255,255,255,.86);max-width:56ch;margin-bottom:32px}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:13px}
+
+  /* Stats band */
+  .stats{position:relative;z-index:3;margin-top:-54px}
+  .stats-inner{background:#fff;border-radius:22px;box-shadow:var(--shadow);display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+  .stat{padding:28px 32px;position:relative}
+  .stat:first-child::after{content:"";position:absolute;right:0;top:18%;bottom:18%;width:1px;background:var(--line)}
+  .stat .big{font-size:clamp(36px,5.6vw,54px);font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--indigo)}
+  .stat:nth-child(2) .big{color:var(--pink)}
+  .stat .big span{font-size:.5em;vertical-align:super}
+  .stat .txt{font-size:15px;color:var(--ink);margin-top:10px;font-weight:600}
+  .stat .src{font-size:12px;color:var(--muted);margin-top:6px}
+  .stats-punch{text-align:center;margin-top:24px;font-size:clamp(18px,2.6vw,24px);font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+  .stats-punch b{color:var(--pink)}
+
+  /* Target groups */
+  .tg-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .tg-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px 22px;cursor:pointer;transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s;overflow:hidden}
+  .tg-card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--indigo);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+  .tg-card:nth-child(2)::before{background:var(--pink)}.tg-card:nth-child(3)::before{background:var(--gold)}.tg-card:nth-child(4)::before{background:linear-gradient(90deg,var(--indigo),var(--pink))}
+  .tg-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:transparent}
+  .tg-card:hover::before{transform:scaleX(1)}
+  .tg-ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;margin-bottom:14px;background:var(--bg-soft);color:var(--indigo)}
+  .tg-ic svg{width:24px;height:24px}
+  .tg-card h3{font-size:17px;margin-bottom:10px}
+  .tg-focus{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+  .tg-focus span{font-size:11px;font-weight:600;padding:4px 9px;border-radius:7px;background:var(--bg-soft);color:var(--indigo);border:1px solid var(--line)}
+  .tg-toggle{font-size:13px;font-weight:700;color:var(--indigo);display:inline-flex;align-items:center;gap:6px;margin-top:14px}
+  .tg-toggle .chev{transition:transform .3s}
+  .tg-card.open .tg-toggle .chev{transform:rotate(180deg)}
+  .tg-body{max-height:0;overflow:hidden;transition:max-height .45s var(--ease)}
+  .tg-card.open .tg-body{max-height:360px;margin-top:14px}
+  .tg-body .row{padding-top:11px;border-top:1px dashed var(--line);margin-top:11px}
+  .tg-body .row:first-child{border-top:0;padding-top:0;margin-top:0}
+  .tg-body .lbl{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--pink);margin-bottom:3px;display:block}
+  .tg-body p{font-size:14px;color:var(--ink)}
+
+  /* Problem flow (vertical) */
+  .problem{background:var(--ink);color:#fff}
+  .problem .sec-head h2{color:#fff}.problem .sec-head p{color:rgba(255,255,255,.7)}
+  .problem .eyebrow{color:var(--gold)}.problem .eyebrow::before{background:var(--pink)}
+  .pflow{max-width:560px;margin:0 auto}
+  .pf{display:flex;align-items:center;gap:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:13px;padding:15px 18px}
+  .pf .n{width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;background:rgba(255,255,255,.1)}
+  .pf h4{font-size:15px;font-weight:700}
+  .pf.s1 .n{background:rgba(255,255,255,.14)}
+  .pf.s2 .n,.pf.s3 .n{background:rgba(255,212,0,.18);color:var(--gold)}
+  .pf.s4 .n,.pf.s5 .n{background:rgba(255,212,0,.22);color:var(--gold)}
+  .pf.s6 .n,.pf.s7 .n{background:rgba(254,11,125,.24);color:var(--pink)}
+  .pf-arrow{height:16px;width:2px;background:rgba(255,255,255,.25);margin:5px 0 5px 33px}
+  .problem-note{margin:34px auto 0;background:linear-gradient(120deg,rgba(84,19,136,.5),rgba(254,11,125,.2));border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:24px 28px;font-size:18px;font-weight:700;max-width:700px;text-align:center}
+  .problem-note b{color:var(--gold)}
+
+  /* Approach */
+  .approach{background:var(--bg-soft)}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+  .step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px;counter-increment:s;transition:transform .3s var(--ease),box-shadow .3s}
+  .step:hover{transform:translateY(-5px);box-shadow:var(--shadow-sm)}
+  .step .num{font-size:13px;font-weight:800;color:#fff;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--indigo);margin-bottom:15px}
+  .step:nth-child(2) .num{background:var(--pink)}.step:nth-child(3) .num{background:#000}.step:nth-child(4) .num{background:linear-gradient(135deg,var(--indigo),var(--pink))}
+  .step .num::before{content:"0" counter(s)}
+  .step h3{font-size:17px;margin-bottom:7px}
+  .step p{font-size:14px;color:var(--muted)}
+
+  /* Agent */
+  .agent{position:relative;overflow:hidden;color:#fff;background:linear-gradient(135deg,var(--indigo-deep),var(--indigo) 60%,#6b1aa6)}
+  .agent::after{content:"";position:absolute;right:-80px;bottom:-80px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(255,212,0,.18),transparent 60%)}
+  .agent .wrap{position:relative;z-index:2}
+  .agent .eyebrow{color:var(--gold)}.agent .eyebrow::before{background:var(--pink)}.agent .sec-head h2{color:#fff}.agent .sec-head p{color:rgba(255,255,255,.78)}
+  .agent-quote{font-size:clamp(19px,2.8vw,26px);font-weight:800;letter-spacing:-.02em;max-width:780px;margin-bottom:36px;line-height:1.25}
+  .agent-quote b{color:var(--gold)}
+  .agent-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:start}
+  .agent-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:28px}
+  .agent-card .badge{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#0a0a0a;background:var(--gold);padding:5px 12px;border-radius:999px;margin-bottom:16px}
+  .agent-card h3{font-size:22px;margin-bottom:14px}
+  .agent-blocks .ab{padding:13px 0;border-top:1px solid rgba(255,255,255,.12)}
+  .agent-blocks .ab:first-child{border-top:0}
+  .agent-blocks .ab .lbl{font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--gold);margin-bottom:3px;display:block}
+  .agent-blocks .ab p{font-size:14px;color:rgba(255,255,255,.85)}
+  .nutzen{display:grid;gap:8px;margin-top:6px}
+  .nutzen div{font-size:13.5px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:9px 13px}
+  .nutzen b{color:var(--gold);font-weight:700}
+  .agent-detail{max-height:0;overflow:hidden;transition:max-height .5s var(--ease)}
+  .agent-detail.open{max-height:760px}
+  .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+  .detail-grid .d{font-size:12.5px;font-weight:600;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:10px 12px;display:flex;align-items:center;gap:8px}
+  .detail-grid .d::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pink);flex:none}
+  .detail-grid .d:nth-child(even)::before{background:var(--gold)}
+  .pipe-vis{display:flex;flex-direction:column;gap:9px}
+  .pipe{display:flex;align-items:center;gap:13px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px 15px}
+  .pipe .pn{width:28px;height:28px;flex:none;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:13px;background:var(--pink);color:#fff}
+  .pipe:nth-child(2) .pn{background:var(--gold);color:#000}.pipe:nth-child(3) .pn{background:#fff;color:var(--indigo)}.pipe:nth-child(4) .pn{background:linear-gradient(135deg,var(--pink),var(--gold));color:#000}
+  .pipe span{font-size:13.5px;font-weight:600}
+  .pipe small{display:block;font-size:11.5px;color:rgba(255,255,255,.6);font-weight:400}
+  .agent-transfer{margin-top:30px;text-align:center;font-size:clamp(15px,2vw,18px);font-weight:600;color:rgba(255,255,255,.92);max-width:740px;margin-left:auto;margin-right:auto;border-top:1px solid rgba(255,255,255,.16);padding-top:24px}
+
+  /* Expertise — journey + station cards */
+  .exp-head .sub{font-size:15px;color:var(--muted);max-width:620px}
+  .roadmap{position:relative;margin:36px 0 8px;overflow-x:auto;padding-bottom:10px;-webkit-overflow-scrolling:touch}
+  .roadmap-track{display:flex;min-width:760px;position:relative}
+  .roadmap-track::before{content:"";position:absolute;left:5%;right:5%;top:13px;height:3px;background:linear-gradient(90deg,var(--indigo),var(--pink));border-radius:3px}
+  .rm-node{flex:1;text-align:center;position:relative;padding:0 6px}
+  .rm-dot{width:28px;height:28px;border-radius:50%;background:#fff;border:3px solid var(--indigo);margin:0 auto 12px;position:relative;z-index:2;display:grid;place-items:center;font-size:11px;font-weight:800;color:var(--indigo)}
+  .rm-node:nth-child(even) .rm-dot{border-color:var(--pink);color:var(--pink)}
+  .rm-year{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.04em}
+  .rm-role{font-size:13.5px;font-weight:800;color:var(--ink);margin-top:3px;line-height:1.2}
+  .rm-comp{font-size:12px;color:var(--muted);margin-top:3px}
+  .roadmap-hint{font-size:12px;color:var(--muted);display:none;margin-bottom:6px}
+  .exp-msg{font-size:15px;color:var(--ink);font-weight:600;max-width:640px;margin:6px 0 26px}
+
+  .stations{display:grid;gap:14px}
+  .st{border:1px solid var(--line);border-radius:var(--radius);background:#fff;overflow:hidden;transition:box-shadow .3s,border-color .3s}
+  .st.open{box-shadow:var(--shadow-sm);border-color:transparent}
+  .st-head{display:flex;align-items:center;gap:16px;padding:20px 22px;cursor:pointer}
+  .st-ic{width:44px;height:44px;border-radius:12px;flex:none;display:grid;place-items:center;background:var(--bg-soft);color:var(--indigo)}
+  .st-ic svg{width:22px;height:22px}
+  .st.open .st-ic{background:var(--indigo);color:#fff}
+  .st-main{flex:1;min-width:0}
+  .st-main .top{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px}
+  .st-main h3{font-size:17.5px}
+  .st-main .role{font-size:13.5px;font-weight:700;color:var(--pink)}
+  .st-main .comp{font-size:13.5px;color:var(--muted);margin-top:3px}
+  .st-date{font-size:12px;font-weight:700;color:#fff;background:var(--indigo);padding:4px 11px;border-radius:999px;flex:none}
+  .st-chev{flex:none;color:var(--muted);transition:transform .3s}
+  .st.open .st-chev{transform:rotate(180deg)}
+  .st-body{max-height:0;overflow:hidden;transition:max-height .45s var(--ease)}
+  .st.open .st-body{max-height:420px}
+  .st-inner{padding:0 22px 22px 82px}
+  .st-inner .lbl{font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--indigo);margin:2px 0 8px;display:block}
+  .st-skills{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+  .st-skills span{font-size:12px;font-weight:600;padding:5px 11px;border-radius:8px;background:var(--bg-soft);color:var(--indigo);border:1px solid var(--line)}
+  .st-proof{font-size:13.5px;color:var(--muted);border-left:3px solid var(--gold);padding-left:13px}
+  .st-proof b{color:var(--ink)}
+
+  /* Services */
+  .services{background:var(--bg-soft)}
+  .svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .svc{background:#fff;border:1px solid var(--line);border-radius:15px;padding:22px;transition:transform .3s var(--ease),box-shadow .3s}
+  .svc:hover{transform:translateY(-5px);box-shadow:var(--shadow-sm)}
+  .svc .si{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;margin-bottom:13px;background:linear-gradient(135deg,rgba(84,19,136,.1),rgba(254,11,125,.1));color:var(--indigo)}
+  .svc .si svg{width:22px;height:22px}
+  .svc h3{font-size:15.5px;margin-bottom:5px}
+  .svc p{font-size:13.5px;color:var(--muted)}
+
+  /* Final CTA */
+  .final{background:var(--black);color:#fff;text-align:center}
+  .final-box{max-width:720px;margin:0 auto}
+  .final h2{font-size:clamp(28px,4.5vw,46px);margin-bottom:14px}
+  .final h2 .g{color:var(--gold)}
+  .final p{font-size:18px;color:rgba(255,255,255,.78);margin-bottom:30px}
+  .final-cta{display:flex;gap:13px;justify-content:center;flex-wrap:wrap}
+  .final-contact{margin-top:34px;display:flex;gap:24px;justify-content:center;flex-wrap:wrap;font-size:15px;color:rgba(255,255,255,.85)}
+  .final-contact a{display:inline-flex;align-items:center;gap:9px;font-weight:600}
+  .final-contact a:hover{color:var(--gold)}
+  .final-contact svg{width:18px;height:18px;color:var(--pink)}
+
+  footer{background:var(--black);color:rgba(255,255,255,.5);padding:28px 0;border-top:1px solid rgba(255,255,255,.1);font-size:13px}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:980px){
+    .tg-grid{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}
+    .svc-grid{grid-template-columns:repeat(2,1fr)}.agent-grid{grid-template-columns:1fr;gap:24px}
+  }
+  @media(max-width:720px){
+    section{padding:58px 0}
+    .nav-links{position:fixed;inset:66px 0 auto 0;background:#fff;flex-direction:column;align-items:flex-start;gap:0;padding:8px 24px 18px;border-bottom:1px solid var(--line);transform:translateY(-130%);transition:transform .35s var(--ease);box-shadow:var(--shadow-sm)}
+    .nav-links.show{transform:none}
+    .nav-links a{padding:12px 0;width:100%;border-bottom:1px solid var(--line)}
+    .nav-links .btn{margin-top:10px;width:100%;justify-content:center}
+    .burger{display:flex}
+    .tg-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.svc-grid{grid-template-columns:1fr}
+    .stats-inner{grid-template-columns:1fr}.stat:first-child::after{display:none}.stat:first-child{border-bottom:1px solid var(--line)}
+    .detail-grid{grid-template-columns:1fr}
+    .roadmap-hint{display:block}
+    .st-inner{padding-left:22px}
+    .st-date{order:3}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="brand"><span class="mark">EW</span><span>Evelyn Wietlisbach<small>Freischaffende Projektleiterin</small></span></a>
+    <nav class="nav-links" id="navlinks">
+      <a href="#zielgruppen">Für wen</a>
+      <a href="#problem">Prozessbremsen</a>
+      <a href="#agent">Projektbeispiel</a>
+      <a href="#expertise">Expertise</a>
+      <a href="#kontakt" class="btn btn-dark">Hebelcheck</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menü"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- HERO: Problem first -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <span class="hero-tag">Freischaffende Projektleiterin · <b>20+ Jahre Praxis</b></span>
+    <h1>Ihr Team arbeitet. Aber führen Ihre <span class="hl">Prozesse</span> sauber genug?</h1>
+    <p class="sub">Ich reduziere Verschwendung im Alltag – Wartezeiten, Doppelarbeit, unklare Übergaben. Ich nehme gewachsene Abläufe auf, mache sie schlanker und digitalisiere dort, wo es wirklich entlastet. In Verkauf, Kundenservice, Administration und Operations.</p>
+    <div class="hero-cta">
+      <a href="#kontakt" class="btn btn-pink">15-Minuten-Hebelcheck vereinbaren →</a>
+      <a href="#problem" class="btn btn-ghost">Typische Prozessbremsen ansehen</a>
+      <a href="#agent" class="btn btn-ghost">Projektbeispiel ansehen</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAND -->
+<div class="wrap stats">
+  <div class="stats-inner reveal">
+    <div class="stat">
+      <div class="big">40<span>%+</span></div>
+      <div class="txt">der Beschäftigten verbringen mindestens ein Viertel ihrer Woche mit manuellen, sich wiederholenden Aufgaben.</div>
+      <div class="src">Smartsheet · Befragung zu Routinearbeit am Arbeitsplatz</div>
+    </div>
+    <div class="stat">
+      <div class="big">~⅕</div>
+      <div class="txt">der Arbeitswoche geht zusätzlich fürs Suchen und Zusammentragen von Informationen verloren.</div>
+      <div class="src">McKinsey · ø 1,8 h pro Tag / 9,3 h pro Woche</div>
+    </div>
+  </div>
+  <p class="stats-punch reveal">Wartezeiten, Doppelarbeit, Suchen. <b>Das sind die echten Kosten – und sie stecken im Prozess, nicht im Team.</b></p>
+</div>
+
+<!-- ZIELGRUPPEN -->
+<section id="zielgruppen">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Für wen ich arbeite</span>
+      <h2>Erkennen Sie Ihren Alltag wieder?</h2>
+      <p>Vier Rollen, ein Muster: gewachsene Abläufe, die mehr bremsen als helfen. Tippen Sie auf Ihre.</p>
+    </div>
+    <div class="tg-grid">
+
+      <div class="tg-card reveal" tabindex="0">
+        <div class="tg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg></div>
+        <h3>Verkaufsleitung</h3>
+        <div class="tg-focus"><span>Anfragen</span><span>Erstkontakt</span><span>Lead-Qualifikation</span><span>CRM</span><span>Follow-up</span><span>Angebot</span><span>Übergabe</span></div>
+        <span class="tg-toggle">Mehr <span class="chev">▾</span></span>
+        <div class="tg-body">
+          <div class="row"><span class="lbl">Typischer Pain</span><p>Anfragen versanden, Follow-ups hängen, die Übergabe an Innendienst oder Umsetzung läuft per Zuruf.</p></div>
+          <div class="row"><span class="lbl">Ich übernehme</span><p>Den Weg vom Erstkontakt bis Übergabe aufnehmen, Qualifizierung und CRM-Struktur schärfen.</p></div>
+          <div class="row"><span class="lbl">Ergebnis</span><p>Schnellere Reaktion, weniger verlorene Leads, ein Team, das verkauft statt verwaltet.</p></div>
+        </div>
+      </div>
+
+      <div class="tg-card reveal" tabindex="0">
+        <div class="tg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <h3>Kundenservice & Admin</h3>
+        <div class="tg-focus"><span>Rückfragen</span><span>Doppelerfassung</span><span>Medienbrüche</span><span>Mail / Excel / CRM</span><span>Zuständigkeiten</span><span>Koordination</span></div>
+        <span class="tg-toggle">Mehr <span class="chev">▾</span></span>
+        <div class="tg-body">
+          <div class="row"><span class="lbl">Typischer Pain</span><p>Dieselben Daten mehrfach erfasst, Medienbrüche zwischen Mail, Excel, Telefon und CRM, unklare Zuständigkeiten.</p></div>
+          <div class="row"><span class="lbl">Ich übernehme</span><p>Abläufe und Schnittstellen sichtbar machen, Routine automatisieren, Zuständigkeiten klären.</p></div>
+          <div class="row"><span class="lbl">Ergebnis</span><p>Weniger manuelle Koordination, robustere Übergaben, mehr Zeit für echte Kundenanliegen.</p></div>
+        </div>
+      </div>
+
+      <div class="tg-card reveal" tabindex="0">
+        <div class="tg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6h.09A1.65 1.65 0 0 0 10 3.09V3a2 2 0 0 1 4 0v.09A1.65 1.65 0 0 0 15 4.6a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 21 9.09z"/></svg></div>
+        <h3>Abteilung & Operations</h3>
+        <div class="tg-focus"><span>Schnittstellen</span><span>Übergaben</span><span>Rollen</span><span>Verantwortung</span><span>Standardabläufe</span><span>interne Reibung</span></div>
+        <span class="tg-toggle">Mehr <span class="chev">▾</span></span>
+        <div class="tg-body">
+          <div class="row"><span class="lbl">Typischer Pain</span><p>Schnittstellen sind Reibungspunkte, Rollen und Verantwortlichkeiten unklar, Standardabläufe fehlen.</p></div>
+          <div class="row"><span class="lbl">Ich übernehme</span><p>Prozessverantwortung auf Zeit, Schnittstellen und Rollen klären, Standardabläufe definieren.</p></div>
+          <div class="row"><span class="lbl">Ergebnis</span><p>Weniger interne Reibung, klare Übergaben – und Projekte, die tatsächlich fertig werden.</p></div>
+        </div>
+      </div>
+
+      <div class="tg-card reveal" tabindex="0">
+        <div class="tg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg></div>
+        <h3>Geschäftsleitung & Inhaber</h3>
+        <div class="tg-focus"><span>Skalierbarkeit</span><span>Effizienz</span><span>Transparenz</span><span>Entlastung</span><span>Digitalisierung</span></div>
+        <span class="tg-toggle">Mehr <span class="chev">▾</span></span>
+        <div class="tg-body">
+          <div class="row"><span class="lbl">Typischer Pain</span><p>Das Wachstum stösst an gewachsene Abläufe. Digitalisierung soll Nutzen bringen, nicht nur Aufwand.</p></div>
+          <div class="row"><span class="lbl">Ich übernehme</span><p>Externe Projektleitung mit Blick fürs Ganze: priorisieren, wo die Hebel liegen, und umsetzen.</p></div>
+          <div class="row"><span class="lbl">Ergebnis</span><p>Mehr Transparenz und Effizienz, operative Entlastung ohne neue Fixkosten, skalierbare Abläufe.</p></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="problem" id="problem">
+  <div class="wrap">
+    <div class="sec-head reveal" style="margin-left:auto;margin-right:auto;text-align:center">
+      <span class="eyebrow" style="justify-content:center;display:inline-flex">Typische Prozessbremsen</span>
+      <h2>So bleibt der Alltag hängen</h2>
+      <p>Ein vertrauter Verlauf – ob Anfrage, Auftrag, Freigabe oder interner Vorgang. An jeder Stufe geht Zeit verloren.</p>
+    </div>
+    <div class="pflow reveal">
+      <div class="pf s1"><span class="n">1</span><h4>Ein Vorgang startet</h4></div>
+      <div class="pf-arrow"></div>
+      <div class="pf s2"><span class="n">2</span><h4>Informationen liegen verstreut</h4></div>
+      <div class="pf-arrow"></div>
+      <div class="pf s3"><span class="n">3</span><h4>Zuständigkeit ist unklar</h4></div>
+      <div class="pf-arrow"></div>
+      <div class="pf s4"><span class="n">4</span><h4>Manuelle Rückfragen & Doppelerfassung</h4></div>
+      <div class="pf-arrow"></div>
+      <div class="pf s5"><span class="n">5</span><h4>Der Schritt bleibt liegen</h4></div>
+      <div class="pf-arrow"></div>
+      <div class="pf s6"><span class="n">6</span><h4>Es staut sich</h4></div>
+      <div class="pf-arrow"></div>
+      <div class="pf s7"><span class="n">7</span><h4>Zeit fürs Wesentliche fehlt</h4></div>
+    </div>
+    <div class="problem-note reveal">Das Problem ist selten fehlender Wille. Es sind <b>gewachsene Abläufe, die nicht mehr sauber führen</b>.</div>
+  </div>
+</section>
+
+<!-- ARBEITSWEISE -->
+<section class="approach" id="arbeitsweise">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Meine Arbeitsweise</span>
+      <h2>Vier Schritte, kein dickes Konzept</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="num"></div><h3>Ist-Aufnahme</h3><p>Abläufe, Rollen, Systeme, Engpässe und Alltagssituationen sichtbar machen.</p></div>
+      <div class="step reveal"><div class="num"></div><h3>Strukturierung</h3><p>Schwachstellen priorisieren, Zielbild definieren und klare Massnahmen ableiten.</p></div>
+      <div class="step reveal"><div class="num"></div><h3>Umsetzung</h3><p>Projekt führen, Beteiligte koordinieren, Entscheidungen vorbereiten, Fortschritt sichern.</p></div>
+      <div class="step reveal"><div class="num"></div><h3>Verankerung</h3><p>Mitarbeitende mitnehmen, Anwendung sichern, neue Abläufe alltagstauglich machen.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- AGENT -->
+<section class="agent" id="agent">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Projektbeispiel · ein automatisierter Prozessschritt</span>
+      <h2>Aus einem Prozessproblem eine digitale Lösung</h2>
+      <p>Hier am Beispiel eines Anfrage- und Qualifizierungsagenten. Kein Produktshop, kein Tool zum Verkaufen – ein Kompetenzbeweis. Das Prinzip funktioniert bei jedem wiederkehrenden Ablauf.</p>
+    </div>
+    <p class="agent-quote reveal">Der Agent zeigt nicht, dass ich KI spannend finde. Er zeigt, dass ich <b>Prozessprobleme in umsetzbare digitale Lösungen übersetze</b>.</p>
+
+    <div class="agent-grid">
+      <div class="agent-card reveal">
+        <span class="badge">Eigenentwicklung · Leitung & Umsetzung</span>
+        <h3>Vom Prozessproblem zur Lösung</h3>
+        <div class="agent-blocks">
+          <div class="ab"><span class="lbl">Ausgangslage</span><p>Anfragen kommen unstrukturiert rein – über Mail, Telefon, Formular. Jede sieht anders aus.</p></div>
+          <div class="ab"><span class="lbl">Prozessproblem</span><p>Die Klärung fehlt, bevor die Anfrage zwischen Verkauf, Admin und Umsetzung wandert. Rückfragen kosten Tage.</p></div>
+          <div class="ab"><span class="lbl">Lösung</span><p>Ein Agent übernimmt den Erstkontakt: stellt die richtigen Fragen, qualifiziert und legt alles strukturiert ab.</p></div>
+          <div class="ab"><span class="lbl">Meine Rolle</span><p>Von der Idee bis produktiv: Prozessdesign, Fragenlogik, Datenstruktur, Frontend & Webhook – selbst umgesetzt.</p></div>
+          <div class="ab"><span class="lbl">Nutzen</span>
+            <div class="nutzen">
+              <div><b>Verkauf:</b> qualifizierte Anfragen statt Rohkontakte, schnellere Reaktion.</div>
+              <div><b>Administration:</b> saubere Daten, weniger Rückfragen und Doppelerfassung.</div>
+              <div><b>Geschäftsleitung:</b> verbindliche Übergaben, Transparenz, skalierbarer Ablauf.</div>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-gold" id="agentToggle" style="margin-top:22px">Was dahinter steckt anzeigen ▾</button>
+      </div>
+
+      <div class="agent-card reveal">
+        <span style="font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:13px">So läuft der Prozess</span>
+        <div class="pipe-vis">
+          <div class="pipe"><span class="pn">1</span><span>Erstkontakt<small>Agent nimmt die Anfrage auf</small></span></div>
+          <div class="pipe"><span class="pn">2</span><span>Fragenlogik<small>Richtige Fragen, richtige Reihenfolge</small></span></div>
+          <div class="pipe"><span class="pn">3</span><span>Qualifizierung & Datenstruktur<small>Antworten strukturiert abgelegt</small></span></div>
+          <div class="pipe"><span class="pn">4</span><span>Übergabe<small>Verbindlich an Verkauf / Admin / Umsetzung</small></span></div>
+        </div>
+        <div class="agent-detail" id="agentDetail">
+          <span style="font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--gold);display:block;margin:20px 0 4px">Was dahinter steckt</span>
+          <div class="detail-grid">
+            <div class="d">Fragenlogik</div>
+            <div class="d">Prozessdesign</div>
+            <div class="d">Datenstruktur</div>
+            <div class="d">Lead- & Antwortlogik</div>
+            <div class="d">Frontend</div>
+            <div class="d">Webhook / Übergabe</div>
+            <div class="d">Auswertung</div>
+            <div class="d">Operative Umsetzung</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="agent-transfer reveal">Dasselbe Vorgehen funktioniert bei Auftragsabwicklung, internen Freigaben, Onboarding, Rückfragen oder Reporting – überall, wo ein Schritt wiederkehrt und Zeit frisst.</p>
+  </div>
+</section>
+
+<!-- EXPERTISE -->
+<section id="expertise">
+  <div class="wrap exp-head">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Projektmanager-Journey</span>
+      <h2>Projektmanagement nicht nur gelernt – bewiesen</h2>
+      <p class="sub">In verschiedenen operativen Umfeldern: Verkauf, Service, Administration, Aufbau. Der Weg oben, die Kompetenz pro Station unten.</p>
+    </div>
+
+    <div class="roadmap reveal">
+      <div class="roadmap-track">
+        <div class="rm-node"><div class="rm-dot">07</div><div class="rm-year">2007–18</div><div class="rm-role">Sales & Stv. Shop-Leitung</div><div class="rm-comp">Swisscom</div></div>
+        <div class="rm-node"><div class="rm-dot">18</div><div class="rm-year">2018–20</div><div class="rm-role">Verkauf & Koordination</div><div class="rm-comp">Abt Automobile</div></div>
+        <div class="rm-node"><div class="rm-dot">21</div><div class="rm-year">2021–22</div><div class="rm-role">Account Manager</div><div class="rm-comp">CWS-boco</div></div>
+        <div class="rm-node"><div class="rm-dot">22</div><div class="rm-year">2022–24</div><div class="rm-role">Projektverantwortung</div><div class="rm-comp">Moving Media</div></div>
+        <div class="rm-node"><div class="rm-dot">24</div><div class="rm-year">2024–25</div><div class="rm-role">Leiterin Vertriebsaufbau</div><div class="rm-comp">Bank WIR</div></div>
+        <div class="rm-node"><div class="rm-dot">25</div><div class="rm-year">2025–26</div><div class="rm-role">Projektleiterin Markttest</div><div class="rm-comp">Crestcom / MAXX</div></div>
+        <div class="rm-node"><div class="rm-dot">26</div><div class="rm-year">2026–</div><div class="rm-role">Eigene Projekte</div><div class="rm-comp">KI-Agent</div></div>
+      </div>
+    </div>
+    <p class="roadmap-hint">← seitlich wischen →</p>
+    <p class="exp-msg reveal">Tippen Sie auf eine Station, um die Projektmanagement-Kompetenz dahinter zu sehen.</p>
+
+    <div class="stations">
+
+      <div class="st reveal">
+        <div class="st-head">
+          <div class="st-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4M8 16h.01M16 16h.01"/></svg></div>
+          <div class="st-main">
+            <div class="top"><h3>Eigenes Praxisprojekt – KI-Agent</h3><span class="role">Projektleiterin & Entwicklerin</span></div>
+            <div class="comp">Prozessproblem in eine digitale Lösung übersetzt – eigenverantwortlich von der Idee bis produktiv.</div>
+          </div>
+          <span class="st-date">2026–heute</span>
+          <span class="st-chev">▾</span>
+        </div>
+        <div class="st-body"><div class="st-inner">
+          <span class="lbl">Relevante Skills</span>
+          <div class="st-skills"><span>Prozessdesign</span><span>Datenlogik</span><span>Automation</span><span>KI</span><span>Frontend</span><span>Webhook</span><span>Qualifizierung</span><span>Umsetzung</span></div>
+          <p class="st-proof"><b>Beweis:</b> Vollständige Eigenentwicklung von Konzept bis produktiver Version – agile Meilensteinplanung, technische und inhaltliche Anforderungen koordiniert.</p>
+        </div></div>
+      </div>
+
+      <div class="st reveal">
+        <div class="st-head">
+          <div class="st-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg></div>
+          <div class="st-main">
+            <div class="top"><h3>Crestcom International / MAXX Schweiz AG</h3><span class="role">Projektleiterin – Markttest Deutschschweiz</span></div>
+            <div class="comp">Alle Projektphasen geführt: Marktanalyse, Zielgruppen, Prozessaufbau, Go-to-Market, Auswertung.</div>
+          </div>
+          <span class="st-date">2025–26</span>
+          <span class="st-chev">▾</span>
+        </div>
+        <div class="st-body"><div class="st-inner">
+          <span class="lbl">Relevante Skills</span>
+          <div class="st-skills"><span>Marktanalyse</span><span>Zielgruppendefinition</span><span>Prozessaufbau</span><span>Go-to-Market</span><span>CRM-Pipeline</span><span>Auswertung</span><span>Entscheidungsgrundlagen</span></div>
+          <p class="st-proof"><b>Beweis:</b> CHF 500'000-Projekt-Pipeline aufgebaut. „Selbstständig, systematisch und mit klaren Prioritäten.“ — Arbeitszeugnis, S. Lutz, Inhaber</p>
+        </div></div>
+      </div>
+
+      <div class="st reveal">
+        <div class="st-head">
+          <div class="st-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg></div>
+          <div class="st-main">
+            <div class="top"><h3>Bank WIR Genossenschaft</h3><span class="role">Leiterin unyt Sales – Aufbau Vertriebseinheit</span></div>
+            <div class="comp">Eine neue Vertriebseinheit von null aufgebaut und gesteuert – inkl. GL-Zusammenarbeit.</div>
+          </div>
+          <span class="st-date">2024–25</span>
+          <span class="st-chev">▾</span>
+        </div>
+        <div class="st-body"><div class="st-inner">
+          <span class="lbl">Relevante Skills</span>
+          <div class="st-skills"><span>Strategie</span><span>Prozesse</span><span>CRM-Strukturen</span><span>Budget</span><span>Teamstruktur</span><span>Stakeholdermanagement</span></div>
+          <p class="st-proof"><b>Beweis:</b> Aufbau inkl. nationaler Arbeitsgruppen. „Äusserst ausgeprägte Selbstdisziplin, überaus proaktiv und initiativ.“ — Arbeitszeugnis, CEO M. Pfeifer</p>
+        </div></div>
+      </div>
+
+      <div class="st reveal">
+        <div class="st-head">
+          <div class="st-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h20"/><circle cx="12" cy="12" r="9"/><path d="M12 3a14 14 0 0 0 0 18"/></svg></div>
+          <div class="st-main">
+            <div class="top"><h3>Moving Media Basel AG</h3><span class="role">Account Manager / Projektverantwortung</span></div>
+            <div class="comp">Spezialprojekte eigenständig geführt, Kundenstamm reaktiviert, GF unterstützt.</div>
+          </div>
+          <span class="st-date">2022–24</span>
+          <span class="st-chev">▾</span>
+        </div>
+        <div class="st-body"><div class="st-inner">
+          <span class="lbl">Relevante Skills</span>
+          <div class="st-skills"><span>Spezialprojekte</span><span>Kundenreaktivierung</span><span>Beziehungsaufbau</span><span>Projektvertrieb</span><span>GF-Support</span></div>
+          <p class="st-proof"><b>Beweis:</b> 10-Jahres-Vertrag für ein Fullbranding-Tram abgeschlossen. „Suchte eigenständige Lösungen und setzte sie selber um.“ — Arbeitszeugnis, GF B. Leuenberger</p>
+        </div></div>
+      </div>
+
+      <div class="st reveal">
+        <div class="st-head">
+          <div class="st-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg></div>
+          <div class="st-main">
+            <div class="top"><h3>CWS-boco Suisse SA</h3><span class="role">Account Manager Hygiene & Floorcare</span></div>
+            <div class="comp">Strukturierte Marktbearbeitung und Portfolioentwicklung mit Salesforce.</div>
+          </div>
+          <span class="st-date">2021–22</span>
+          <span class="st-chev">▾</span>
+        </div>
+        <div class="st-body"><div class="st-inner">
+          <span class="lbl">Relevante Skills</span>
+          <div class="st-skills"><span>Marktbearbeitung</span><span>Salesforce / CRM</span><span>Portfolioentwicklung</span><span>Prozesskenntnisse</span><span>Neukundengewinnung</span></div>
+          <p class="st-proof"><b>Beweis:</b> Kunstmuseum Basel als Neukunden gewonnen. „Sehr systematisch, klar strukturiert; fundierte Prozesskenntnisse.“ — Arbeitszeugnis CWS-boco</p>
+        </div></div>
+      </div>
+
+      <div class="st reveal">
+        <div class="st-head">
+          <div class="st-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17h14M5 17l1.5-5h11L19 17M7 17v2M17 17v2"/></svg></div>
+          <div class="st-main">
+            <div class="top"><h3>Abt Automobile AG – BMW / MINI</h3><span class="role">Automobil-Verkäuferin MINI</span></div>
+            <div class="comp">Kundenprozesse, Auftragsabwicklung und Terminkoordination zuverlässig gesteuert.</div>
+          </div>
+          <span class="st-date">2018–20</span>
+          <span class="st-chev">▾</span>
+        </div>
+        <div class="st-body"><div class="st-inner">
+          <span class="lbl">Relevante Skills</span>
+          <div class="st-skills"><span>Auftragsabwicklung</span><span>Terminkoordination</span><span>Fahrzeuglieferungen</span><span>Admin-Abläufe</span><span>Qualität & Zuverlässigkeit</span></div>
+          <p class="st-proof"><b>Beweis:</b> „Flexible und ausdauernde Mitarbeiterin; immer eine sehr gute sowie termingerechte Arbeitsleistung.“ — Arbeitszeugnis Abt Automobile</p>
+        </div></div>
+      </div>
+
+      <div class="st reveal">
+        <div class="st-head">
+          <div class="st-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+          <div class="st-main">
+            <div class="top"><h3>Swisscom (Schweiz) AG</h3><span class="role">Sales Consultant / Stv. Shop-Leitung</span></div>
+            <div class="comp">Schweizweite Projekteinsätze, Shop-Prozesse optimiert, Teams koordiniert und eingearbeitet.</div>
+          </div>
+          <span class="st-date">2007–18</span>
+          <span class="st-chev">▾</span>
+        </div>
+        <div class="st-body"><div class="st-inner">
+          <span class="lbl">Relevante Skills</span>
+          <div class="st-skills"><span>Rollouts</span><span>Shop-Prozesse</span><span>Tagesabläufe</span><span>Teamkoordination</span><span>Planung</span><span>Einarbeitung</span><span>Prozessoptimierung</span></div>
+          <p class="st-proof"><b>Beweis:</b> „Konsequente Zielausrichtung, volle Verantwortungsübernahme; herausragendes Fachwissen und überdurchschnittliche Erfahrung.“ — Arbeitszeugnis Swisscom</p>
+        </div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="leistungen">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Mögliche Einsatzfelder</span>
+      <h2>Wo ich andocke</h2>
+    </div>
+    <div class="svc-grid">
+      <div class="svc reveal"><div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div><h3>Prozesscheck</h3><p>Kompakte Ist-Aufnahme mit klaren Empfehlungen.</p></div>
+      <div class="svc reveal"><div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><h3>Projektleitung auf Zeit</h3><p>Verantwortung übernehmen, durch die Umsetzung führen.</p></div>
+      <div class="svc reveal"><div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4M8 16h.01M16 16h.01"/></svg></div><h3>Digitalisierung & Automation</h3><p>KI dort, wo sie im Alltag wirklich entlastet.</p></div>
+      <div class="svc reveal"><div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 8h10M7 12h6M3 4h18v12a2 2 0 0 1-2 2H8l-5 4z"/></svg></div><h3>Schnittstellenklärung</h3><p>Übergaben verbindlich definieren statt per Zuruf.</p></div>
+      <div class="svc reveal"><div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg></div><h3>CRM-, Daten- & Workflow-Struktur</h3><p>Strukturen, die genutzt werden – alltagstauglich.</p></div>
+      <div class="svc reveal"><div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg></div><h3>Umsetzungsbegleitung</h3><p>Dranbleiben, bis es im Alltag wirklich läuft.</p></div>
+      <div class="svc reveal"><div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h3>Enablement von Mitarbeitenden</h3><p>Schulen und befähigen – die Lösung bleibt.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final" id="kontakt">
+  <div class="wrap final-box">
+    <div class="reveal">
+      <span class="eyebrow" style="justify-content:center;display:inline-flex">Nächster Schritt</span>
+      <h2>Kurz zusammensitzen. Einen Prozess anschauen. <span class="g">Prüfen, ob es einen Hebel gibt.</span></h2>
+      <p>In 15 Minuten sehen wir, wo Ihr Alltag unnötig Zeit verliert – und ob externe Projektunterstützung für Ihre Abteilung sinnvoll ist.</p>
+      <div class="final-cta">
+        <a class="btn btn-pink" href="mailto:evelynwietlisbach@gmail.com?subject=15-Minuten-Hebelcheck&body=Guten%20Tag%20Frau%20Wietlisbach%2C%0A%0Aich%20m%C3%B6chte%20gerne%20einen%20kurzen%20Hebelcheck%20vereinbaren.%0A%0AUnternehmen%2FAbteilung%3A%20%0AProzess%2C%20den%20wir%20anschauen%20sollten%3A%20%0AErreichbar%20am%20besten%3A%20%0A%0AFreundliche%20Gr%C3%BCsse">15-Minuten-Hebelcheck anfragen →</a>
+        <a class="btn btn-gold" href="tel:+41794199282">Anrufen: 079 419 92 82</a>
+      </div>
+      <div class="final-contact">
+        <a href="mailto:evelynwietlisbach@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>evelynwietlisbach@gmail.com</a>
+        <a href="tel:+41794199282"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>079 419 92 82</a>
+        <span style="display:inline-flex;align-items:center;gap:9px"><svg viewBox="0 0 24 24" fill="none" stroke="var(--pink)" stroke-width="2" style="width:18px;height:18px"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Basel · Deutschschweiz</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="yr"></span> Evelyn Wietlisbach · Freischaffende Projektleiterin</span>
+    <span>Schlanke Prozesse · weniger Wartezeit · weniger Doppelarbeit · sinnvolle Digitalisierung</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  var burger=document.getElementById('burger'),nav=document.getElementById('navlinks');
+  burger.addEventListener('click',function(){nav.classList.toggle('show')});
+  nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('show')})});
+
+  document.querySelectorAll('.tg-card').forEach(function(c){
+    function t(){c.classList.toggle('open')}
+    c.addEventListener('click',t);
+    c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}});
+  });
+
+  document.querySelectorAll('.st').forEach(function(s){
+    var head=s.querySelector('.st-head');
+    head.addEventListener('click',function(){s.classList.toggle('open')});
+  });
+
+  var at=document.getElementById('agentToggle'),ad=document.getElementById('agentDetail');
+  at.addEventListener('click',function(){var o=ad.classList.toggle('open');at.textContent=o?'Details ausblenden ▴':'Was dahinter steckt anzeigen ▾'});
+
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(function(el,i){el.style.transitionDelay=(i%4*55)+'ms';io.observe(el)});
+</script>
+</body>
+</html>

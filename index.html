@@ -179,6 +179,12 @@
   @keyframes orbPulse{0%{transform:scale(1);box-shadow:0 0 0 0 rgba(254,11,125,.45)}70%{transform:scale(1.06);box-shadow:0 0 0 26px rgba(254,11,125,0)}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(254,11,125,0)}}
   .call-status{font-size:14.5px;color:rgba(255,255,255,.88);min-height:20px;margin-bottom:6px;font-weight:600}
   .call-note{font-size:12.5px;color:rgba(255,255,255,.6);margin-bottom:20px}
+  .call-mail-label{display:block;font-size:12.5px;font-weight:600;color:rgba(255,255,255,.8);margin:0 0 6px;text-align:left}
+  .call-mail{width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#fff;font-size:15px;margin-bottom:14px}
+  .call-mail::placeholder{color:rgba(255,255,255,.4)}
+  .call-mail:focus{outline:none;border-color:var(--gold)}
+  .call-start{background:var(--gold);color:#0a0a0a;border:0;font-weight:800;border-radius:999px;padding:13px 26px;cursor:pointer}
+  .call-start:disabled{opacity:.45;cursor:default}
   .call-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
   .call-end{background:var(--pink);color:#fff;border:0;font-weight:700;border-radius:999px;padding:13px 24px;cursor:pointer}
   .call-close{background:transparent;border:1.5px solid rgba(255,255,255,.4);color:#fff;font-weight:700;border-radius:999px;padding:13px 22px;cursor:pointer}
@@ -263,17 +269,8 @@
   .logo-wall{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px}
   .logo-tile{display:inline-flex;align-items:center;gap:7px;height:50px;padding:0 20px;background:#fff;border:1px solid var(--line);border-radius:12px;font-weight:800;font-size:18px;letter-spacing:-.01em;color:#3a3550;opacity:.92;transition:transform .25s,box-shadow .25s,opacity .25s}
   .logo-tile:hover{opacity:1;transform:translateY(-3px);box-shadow:var(--shadow-sm)}
-  .lg-swisscom{color:#0a1e5e;text-transform:lowercase;font-weight:700;letter-spacing:0}
-  .lg-swisscom .dot2{width:15px;height:15px;border-radius:50%;background:conic-gradient(#e2001a 0 50%,#1c4fb3 0 100%);transform:rotate(18deg)}
-  .lg-wir{gap:8px}
-  .lg-wir .wir-bank{color:#6b7280;font-weight:800}
-  .lg-wir .wir-circ{background:#e2001a;color:#fff;font-style:italic;font-weight:800;padding:5px 10px;border-radius:42%}
-  .lg-cws{background:#e2001a;border-color:#e2001a;color:#0a0a0a;font-weight:900;letter-spacing:.03em;padding:0 22px}
-  .lg-mm{color:#2a2a2a;font-size:14px;letter-spacing:.03em}
-  .lg-mm .mm-txt{display:flex;flex-direction:column;line-height:1;gap:2px}
-  .lg-mm .mm-txt small{font-size:8.5px;letter-spacing:.18em;color:#8a9099;font-weight:700}
-  .lg-abt{background:#f3f4f6;color:#8a9099;letter-spacing:.06em;font-size:15px;font-weight:700}
-  .lg-crest{background:#1e2a44;border-color:#1e2a44;color:#fff;letter-spacing:.1em;font-size:15px}
+  a.logo-tile{font-size:16px;font-weight:700;color:#3a3550}
+  a.logo-tile:hover{color:var(--indigo)}
   .quotes{background:var(--bg-soft)}
   .q-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
   .q-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px 24px 22px;box-shadow:var(--shadow-sm)}
@@ -330,7 +327,7 @@
       <a href="#agent">Live-Agent</a>
       <a href="#expertise">Expertise</a>
       <a href="#stimmen">Stimmen</a>
-      <a href="#kontakt" class="btn btn-dark">Fahrplangespräch</a>
+      <a href="#kontakt" class="btn btn-dark">Kennenlerngespräch</a>
     </nav>
     <button class="burger" id="burger" aria-label="Menü"><span></span><span></span><span></span></button>
   </div>
@@ -344,7 +341,7 @@
     <h1>Ihr Team arbeitet hart. Ihre <span class="hl">Prozesse</span> arbeiten dagegen.</h1>
     <p class="sub">Ich reduziere Verschwendung im Alltag: Wartezeiten, Doppelarbeit, hängende Übergaben. Gewachsene Abläufe mache ich schlanker und digitalisiere sie dort, wo es wirklich entlastet.</p>
     <div class="hero-cta">
-      <a href="#kontakt" class="btn btn-pink">15-Min-Fahrplangespräch vereinbaren →</a>
+      <a href="#kontakt" class="btn btn-pink">15-Min-Kennenlerngespräch vereinbaren →</a>
       <a href="#problem" class="btn btn-ghost">Typische Prozessbremsen ansehen</a>
       <a href="#agent" class="btn btn-ghost">Projektbeispiel ansehen</a>
     </div>
@@ -369,7 +366,7 @@
       <div class="src">Smartsheet · Befragung zu Routinearbeit am Arbeitsplatz</div>
     </div>
     <div class="stat">
-      <div class="big">~⅕</div>
+      <div class="big">~20<span>%</span></div>
       <div class="txt">der Arbeitswoche geht zusätzlich fürs Suchen und Zusammentragen von Informationen verloren.</div>
       <div class="src">McKinsey · ø 1,8 h pro Tag / 9,3 h pro Woche</div>
     </div>
@@ -382,12 +379,12 @@
   <div class="wrap">
     <span class="lbl">Erfahrung u. a. bei</span>
     <div class="logo-wall">
-      <span class="logo-tile lg-swisscom">swisscom<span class="dot2"></span></span>
-      <span class="logo-tile lg-wir"><span class="wir-circ">WIR</span><span class="wir-bank">BANK</span></span>
-      <span class="logo-tile lg-cws">CWS</span>
-      <span class="logo-tile lg-mm"><span class="mm-txt">Moving Media<small>BASEL</small></span></span>
-      <span class="logo-tile lg-abt">ABT AUTOMOBILE</span>
-      <span class="logo-tile lg-crest">CRESTCOM</span>
+      <a class="logo-tile" href="https://www.swisscom.ch" target="_blank" rel="noopener">Swisscom</a>
+      <a class="logo-tile" href="https://www.wir.ch" target="_blank" rel="noopener">Bank WIR</a>
+      <a class="logo-tile" href="https://www.cws.com" target="_blank" rel="noopener">CWS</a>
+      <a class="logo-tile" href="https://www.movingmedia.ch" target="_blank" rel="noopener">Moving Media Basel</a>
+      <a class="logo-tile" href="https://www.abt-automobile.ch" target="_blank" rel="noopener">Abt Automobile</a>
+      <a class="logo-tile" href="https://crestcom.com" target="_blank" rel="noopener">Crestcom</a>
     </div>
   </div>
 </div>
@@ -773,9 +770,9 @@
     <div class="reveal">
       <span class="eyebrow" style="justify-content:center;display:inline-flex">Nächster Schritt</span>
       <h2>Kurz zusammensitzen. Einen Prozess anschauen. <span class="g">Gemeinsam einen Fahrplan skizzieren.</span></h2>
-      <p>In einem 15-minütigen Fahrplangespräch sehen wir, wo Ihr Alltag unnötig Zeit verliert, und ob externe Projektunterstützung für Ihre Abteilung sinnvoll ist.</p>
+      <p>In einem 15-minütigen Kennenlerngespräch sehen wir, wo Ihr Alltag unnötig Zeit verliert, und ob externe Projektunterstützung für Ihre Abteilung sinnvoll ist.</p>
       <div class="final-cta">
-        <a class="btn btn-pink" href="mailto:evelynwietlisbach@gmail.com?subject=15-min%C3%BCtiges%20Fahrplangespr%C3%A4ch&body=Guten%20Tag%20Frau%20Wietlisbach%2C%0A%0Aich%20m%C3%B6chte%20gerne%20ein%2015-min%C3%BCtiges%20Fahrplangespr%C3%A4ch%20vereinbaren.%0A%0AUnternehmen%2FAbteilung%3A%20%0AProzess%2C%20den%20wir%20anschauen%20sollten%3A%20%0AErreichbar%20am%20besten%3A%20%0A%0AFreundliche%20Gr%C3%BCsse">Fahrplangespräch vereinbaren →</a>
+        <a class="btn btn-pink" href="mailto:evelynwietlisbach@gmail.com?subject=15-min%C3%BCtiges%20Kennenlerngespr%C3%A4ch&body=Guten%20Tag%20Frau%20Wietlisbach%2C%0A%0Aich%20m%C3%B6chte%20gerne%20ein%2015-min%C3%BCtiges%20Kennenlerngespr%C3%A4ch%20vereinbaren.%0A%0AUnternehmen%2FAbteilung%3A%20%0AProzess%2C%20den%20wir%20anschauen%20sollten%3A%20%0AErreichbar%20am%20besten%3A%20%0A%0AFreundliche%20Gr%C3%BCsse">Kennenlerngespräch vereinbaren →</a>
         <a class="btn btn-gold" href="tel:+41794199282">Anrufen: 079 419 92 82</a>
       </div>
       <div class="final-contact">
@@ -815,7 +812,7 @@
         <h3>KI-Sprach-Assistent</h3>
         <p>Auf dieser Seite kann freiwillig ein KI-Sprach-Assistent genutzt werden. Sie sprechen dabei mit einer künstlichen Intelligenz, nicht mit einem Menschen. Beim Start wird der Mikrofon-Zugriff im Browser abgefragt. Während des Gesprächs werden Audio- und Gesprächsdaten zur Verarbeitung an ElevenLabs Inc. übertragen (Verarbeitung ggf. in den USA) und dort zur Bereitstellung des Dienstes verarbeitet. Wer das nicht möchte, nutzt den Assistenten einfach nicht – alle Informationen der Seite sind auch ohne ihn zugänglich, und eine Kontaktaufnahme ist jederzeit per E-Mail oder Telefon möglich.</p>
         <h3>Terminbuchung über den Assistenten</h3>
-        <p>Wird über den Sprach-Assistenten ein Fahrplangespräch gebucht, werden dafür Vor- und Nachname, E-Mail-Adresse, Telefonnummer, der Wunschtermin sowie eine kurze Themenangabe erfasst. Diese Daten werden über die Automatisierungsplattform n8n verarbeitet und als Termin im Google Kalender (Google) gespeichert; die eingeladene Person erhält eine Kalendereinladung mit Google-Meet-Link per E-Mail. Zweck der Bearbeitung ist ausschliesslich die Organisation und Durchführung des vereinbarten Gesprächs. Die Daten werden nicht zu Werbezwecken verwendet und nicht an weitere Dritte weitergegeben.</p>
+        <p>Wird über den Sprach-Assistenten ein Kennenlerngespräch gebucht, werden dafür Vor- und Nachname, E-Mail-Adresse, Telefonnummer, der Wunschtermin sowie eine kurze Themenangabe erfasst. Diese Daten werden über die Automatisierungsplattform n8n verarbeitet und als Termin im Google Kalender (Google) gespeichert; die eingeladene Person erhält eine Kalendereinladung mit Google-Meet-Link per E-Mail. Zweck der Bearbeitung ist ausschliesslich die Organisation und Durchführung des vereinbarten Gesprächs. Die Daten werden nicht zu Werbezwecken verwendet und nicht an weitere Dritte weitergegeben.</p>
         <h3>Ihre Rechte</h3>
         <p>Sie haben jederzeit das Recht auf Auskunft über Ihre gespeicherten Personendaten sowie auf deren Berichtigung oder Löschung. Eine formlose E-Mail an <a href="mailto:evelynwietlisbach@gmail.com">evelynwietlisbach@gmail.com</a> genügt.</p>
         <p>Stand: Juli 2026</p>
@@ -860,8 +857,11 @@
     <h3>Anfrage-Agent</h3>
     <div class="call-orb idle" id="callOrb"></div>
     <div class="call-status" id="callStatus">Bereit.</div>
+    <label class="call-mail-label" for="callEmail">Ihre E-Mail für die Termineinladung – am besten vor dem Start eintragen:</label>
+    <input type="email" id="callEmail" class="call-mail" placeholder="name@firma.ch" autocomplete="email">
     <div class="call-note">Beim Start fragt der Browser nach Mikrofon-Zugriff. Sie sprechen mit einem KI-Assistenten; Audio wird zur Verarbeitung an ElevenLabs übertragen (<a href="#rechtliches" style="color:rgba(255,255,255,.85);text-decoration:underline" onclick="document.getElementById('callClose').click()">Datenschutz</a>).</div>
     <div class="call-actions">
+      <button class="call-start" id="callStart" type="button">▶ Gespräch starten</button>
       <button class="call-end" id="callEnd" type="button">Gespräch beenden</button>
       <button class="call-close" id="callClose" type="button">Schliessen</button>
     </div>
@@ -875,36 +875,47 @@
   var endBtn=document.getElementById('callEnd');
   var closeBtn=document.getElementById('callClose');
   var triggers=document.querySelectorAll('[data-agent-start]');
+  var startBtn=document.getElementById('callStart');
+  var emailInput=document.getElementById('callEmail');
   var convo=null, active=false;
   function setOrb(c){ orb.className='call-orb '+c; }
-  function open(){ overlay.classList.add('open'); }
+  function open(){ overlay.classList.add('open'); statusEl.textContent='Bereit.'; setOrb('idle'); }
   function close(){ overlay.classList.remove('open'); }
   async function start(){
     if(active) return;
-    open(); statusEl.textContent='Verbindung wird aufgebaut …'; setOrb('listening');
+    statusEl.textContent='Verbindung wird aufgebaut …'; setOrb('listening'); startBtn.disabled=true;
     try{
       await navigator.mediaDevices.getUserMedia({audio:true});
       convo=await Conversation.startSession({
         agentId:'agent_4901kvq9phd7frhsv1rrqk8skth7',
+        dynamicVariables:{ user_email:(emailInput.value||'').trim() },
         onStatusChange:function(s){
           var st=(s&&s.status)||s;
           if(st==='connected'){active=true;statusEl.textContent='Verbunden, sprechen Sie einfach los.';}
           else if(st==='connecting'){statusEl.textContent='Verbindung wird aufgebaut …';}
-          else if(st==='disconnected'){active=false;statusEl.textContent='Gespräch beendet.';setOrb('idle');}
+          else if(st==='disconnected'){active=false;statusEl.textContent='Gespräch beendet.';setOrb('idle');startBtn.disabled=false;}
         },
         onModeChange:function(m){ var mode=(m&&m.mode)||m; setOrb(mode==='speaking'?'speaking':'listening'); },
         onError:function(e){ statusEl.textContent='Fehler: '+((e&&e.message)||e); setOrb('idle'); }
       });
     }catch(err){
       statusEl.textContent='Start nicht möglich ('+((err&&err.message)||err)+'). Mikrofon erlauben?';
-      setOrb('idle');
+      setOrb('idle'); startBtn.disabled=false;
     }
   }
-  async function stop(){ try{ if(convo){ await convo.endSession(); } }catch(e){} convo=null; active=false; setOrb('idle'); }
-  triggers.forEach(function(b){ b.addEventListener('click',start); });
+  async function stop(){ try{ if(convo){ await convo.endSession(); } }catch(e){} convo=null; active=false; setOrb('idle'); startBtn.disabled=false; }
+  triggers.forEach(function(b){ b.addEventListener('click',open); });
+  startBtn.addEventListener('click',start);
+  emailInput.addEventListener('change',function(){
+    var v=(emailInput.value||'').trim();
+    if(active&&convo&&v){
+      try{ convo.sendContextualUpdate('Hinweis: Die Person hat soeben ihre E-Mail-Adresse im Eingabefeld eingetragen: '+v+'. Verwende für die Buchung exakt diese Adresse und frage nicht mehr danach.'); }catch(e){}
+    }
+  });
   endBtn.addEventListener('click',function(){ stop(); statusEl.textContent='Gespräch beendet.'; });
   closeBtn.addEventListener('click',function(){ stop(); close(); });
   overlay.addEventListener('click',function(e){ if(e.target===overlay){ stop(); close(); } });
 </script>
 </body>
 </html>
+    

@@ -263,8 +263,6 @@
   .logo-wall{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px}
   .logo-tile{display:inline-flex;align-items:center;gap:7px;height:50px;padding:0 20px;background:#fff;border:1px solid var(--line);border-radius:12px;font-weight:800;font-size:18px;letter-spacing:-.01em;color:#3a3550;opacity:.92;transition:transform .25s,box-shadow .25s,opacity .25s}
   .logo-tile:hover{opacity:1;transform:translateY(-3px);box-shadow:var(--shadow-sm)}
-  .logo-tile{padding:8px 16px;gap:0}
-  .logo-tile img{max-height:40px;max-width:150px;width:auto;height:auto;display:block}
   .lg-swisscom{color:#0a1e5e;text-transform:lowercase;font-weight:700;letter-spacing:0}
   .lg-swisscom .dot2{width:15px;height:15px;border-radius:50%;background:conic-gradient(#e2001a 0 50%,#1c4fb3 0 100%);transform:rotate(18deg)}
   .lg-wir{gap:8px}
@@ -287,6 +285,19 @@
 
   .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
   .reveal.in{opacity:1;transform:none}
+
+  /* Rechtliches: Impressum & Datenschutz */
+  .legal{background:var(--bg-soft);padding:44px 0}
+  .legal h2{font-size:20px;margin-bottom:16px}
+  .legal details{background:#fff;border:1px solid var(--line);border-radius:13px;margin-bottom:10px;overflow:hidden}
+  .legal summary{cursor:pointer;padding:15px 18px;font-weight:700;font-size:15px;list-style:none;display:flex;align-items:center;justify-content:space-between}
+  .legal summary::-webkit-details-marker{display:none}
+  .legal summary::after{content:"▾";color:var(--muted);transition:transform .3s}
+  .legal details[open] summary::after{transform:rotate(180deg)}
+  .legal .legal-body{padding:0 18px 18px;font-size:13.5px;color:var(--muted);line-height:1.6}
+  .legal .legal-body h3{font-size:14px;color:var(--ink);margin:14px 0 4px}
+  .legal .legal-body p{margin-bottom:8px}
+  .legal .legal-body a{color:var(--indigo);font-weight:600}
 
   @media(max-width:980px){
     .tg-grid{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}
@@ -371,12 +382,12 @@
   <div class="wrap">
     <span class="lbl">Erfahrung u. a. bei</span>
     <div class="logo-wall">
-      <span class="logo-tile"><img src="logos/swisscom.jpg" alt="Swisscom"></span>
-      <span class="logo-tile"><img src="logos/bank-wir.png" alt="Bank WIR"></span>
-      <span class="logo-tile"><img src="logos/cws.png" alt="CWS"></span>
-      <span class="logo-tile"><img src="logos/moving-media.png" alt="Moving Media Basel"></span>
-      <span class="logo-tile"><img src="logos/abt-automobile.jpg" alt="Abt Automobile"></span>
-      <span class="logo-tile"><img src="logos/crestcom.jpg" alt="Crestcom"></span>
+      <span class="logo-tile lg-swisscom">swisscom<span class="dot2"></span></span>
+      <span class="logo-tile lg-wir"><span class="wir-circ">WIR</span><span class="wir-bank">BANK</span></span>
+      <span class="logo-tile lg-cws">CWS</span>
+      <span class="logo-tile lg-mm"><span class="mm-txt">Moving Media<small>BASEL</small></span></span>
+      <span class="logo-tile lg-abt">ABT AUTOMOBILE</span>
+      <span class="logo-tile lg-crest">CRESTCOM</span>
     </div>
   </div>
 </div>
@@ -776,10 +787,49 @@
   </div>
 </section>
 
+<!-- RECHTLICHES -->
+<section class="legal" id="rechtliches">
+  <div class="wrap">
+    <h2>Rechtliches</h2>
+
+    <details>
+      <summary>Impressum</summary>
+      <div class="legal-body">
+        <h3>Verantwortlich für diese Website</h3>
+        <p>Evelyn Wietlisbach · Freischaffende Projektleiterin<br>Basel, Schweiz<br>E-Mail: <a href="mailto:evelynwietlisbach@gmail.com">evelynwietlisbach@gmail.com</a> · Telefon: <a href="tel:+41794199282">079 419 92 82</a></p>
+        <h3>Haftungsausschluss</h3>
+        <p>Die Inhalte dieser Website wurden mit grösstmöglicher Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte wird jedoch keine Gewähr übernommen. Haftungsansprüche wegen Schäden materieller oder immaterieller Art, die aus der Nutzung der veröffentlichten Informationen oder des Sprach-Assistenten entstehen, sind im gesetzlich zulässigen Rahmen ausgeschlossen. Die Antworten des KI-Sprach-Assistenten werden automatisiert erzeugt und stellen keine verbindliche Auskunft, Beratung oder Offerte dar.</p>
+        <h3>Externe Links</h3>
+        <p>Diese Website kann Links zu externen Websites Dritter enthalten. Auf deren Inhalte besteht kein Einfluss; für sie ist stets der jeweilige Anbieter verantwortlich.</p>
+        <h3>Urheberrecht</h3>
+        <p>Die Inhalte und Gestaltung dieser Website sind urheberrechtlich geschützt. Eine Verwendung ausserhalb des persönlichen Gebrauchs bedarf der vorherigen Zustimmung.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Datenschutzerklärung</summary>
+      <div class="legal-body">
+        <p>Verantwortlich für die Datenbearbeitung auf dieser Website ist Evelyn Wietlisbach (Kontakt siehe Impressum). Es gilt das Schweizer Datenschutzgesetz (DSG).</p>
+        <h3>Hosting</h3>
+        <p>Diese Website wird über GitHub Pages (GitHub, Inc., USA) bereitgestellt. Beim Aufruf der Seite verarbeitet GitHub technisch notwendige Daten wie die IP-Adresse in Server-Logs. Diese Website selbst setzt keine Tracking-, Analyse- oder Werbe-Cookies ein.</p>
+        <h3>KI-Sprach-Assistent</h3>
+        <p>Auf dieser Seite kann freiwillig ein KI-Sprach-Assistent genutzt werden. Sie sprechen dabei mit einer künstlichen Intelligenz, nicht mit einem Menschen. Beim Start wird der Mikrofon-Zugriff im Browser abgefragt. Während des Gesprächs werden Audio- und Gesprächsdaten zur Verarbeitung an ElevenLabs Inc. übertragen (Verarbeitung ggf. in den USA) und dort zur Bereitstellung des Dienstes verarbeitet. Wer das nicht möchte, nutzt den Assistenten einfach nicht – alle Informationen der Seite sind auch ohne ihn zugänglich, und eine Kontaktaufnahme ist jederzeit per E-Mail oder Telefon möglich.</p>
+        <h3>Terminbuchung über den Assistenten</h3>
+        <p>Wird über den Sprach-Assistenten ein Fahrplangespräch gebucht, werden dafür Vor- und Nachname, E-Mail-Adresse, Telefonnummer, der Wunschtermin sowie eine kurze Themenangabe erfasst. Diese Daten werden über die Automatisierungsplattform n8n verarbeitet und als Termin im Google Kalender (Google) gespeichert; die eingeladene Person erhält eine Kalendereinladung mit Google-Meet-Link per E-Mail. Zweck der Bearbeitung ist ausschliesslich die Organisation und Durchführung des vereinbarten Gesprächs. Die Daten werden nicht zu Werbezwecken verwendet und nicht an weitere Dritte weitergegeben.</p>
+        <h3>Ihre Rechte</h3>
+        <p>Sie haben jederzeit das Recht auf Auskunft über Ihre gespeicherten Personendaten sowie auf deren Berichtigung oder Löschung. Eine formlose E-Mail an <a href="mailto:evelynwietlisbach@gmail.com">evelynwietlisbach@gmail.com</a> genügt.</p>
+        <p>Stand: Juli 2026</p>
+      </div>
+    </details>
+
+  </div>
+</section>
+
 <footer>
   <div class="wrap foot">
     <span>© <span id="yr"></span> Evelyn Wietlisbach · Freischaffende Projektleiterin</span>
     <span>Schlanke Prozesse · weniger Wartezeit · weniger Doppelarbeit · sinnvolle Digitalisierung</span>
+    <a href="#rechtliches" style="color:rgba(255,255,255,.7);font-weight:600">Impressum &amp; Datenschutz</a>
   </div>
 </footer>
 
@@ -810,7 +860,7 @@
     <h3>Anfrage-Agent</h3>
     <div class="call-orb idle" id="callOrb"></div>
     <div class="call-status" id="callStatus">Bereit.</div>
-    <div class="call-note">Beim Start fragt der Browser nach Mikrofon-Zugriff.</div>
+    <div class="call-note">Beim Start fragt der Browser nach Mikrofon-Zugriff. Sie sprechen mit einem KI-Assistenten; Audio wird zur Verarbeitung an ElevenLabs übertragen (<a href="#rechtliches" style="color:rgba(255,255,255,.85);text-decoration:underline" onclick="document.getElementById('callClose').click()">Datenschutz</a>).</div>
     <div class="call-actions">
       <button class="call-end" id="callEnd" type="button">Gespräch beenden</button>
       <button class="call-close" id="callClose" type="button">Schliessen</button>
@@ -858,4 +908,3 @@
 </script>
 </body>
 </html>
-    
